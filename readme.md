@@ -165,40 +165,15 @@ schedule=timedelta(hours=6)  # Every 6 hours
 NUM_CUSTOMER_EVENTS = 2_500_000  # Increase or decrease as needed
 ```
 
+
+
 ---
 
-## 🛠️ Common Tasks
+## 🖼️ Workspace
 
-**Full Reset:**
-```bash
-docker compose down -v
-docker compose up -d
-```
+![Developer Setup](assets/desk.jpeg)
 
-**View Logs:**
-```bash
-docker compose logs -f airflow-scheduler
-docker compose logs -f trino-coordinator
-```
-
-**Clear MinIO:**
-```bash
-docker exec minio mc rm --recursive --force admin/lakehouse
-docker exec minio mc mb admin/lakehouse
-```
-
-**Run dbt Manually:**
-```bash
-docker exec -it airflow-scheduler bash
-cd /opt/airflow/dags/ecommerce_dbt
-dbt seed
-dbt run --select tag:bronze
-dbt run --select tag:silver
-dbt run --select tag:gold
-dbt test
-dbt docs generate
-```
-
+---
 
 #### Author: Sakkoum Hamza
 #### Date: May 2026
